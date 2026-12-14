@@ -50,3 +50,24 @@ npm run lint
 npm run typecheck
 npm run build
 ```
+
+## Autoria e remoção (nota do autor)
+
+Projeto de autoria de **Lucas Bohrer** — esboço conceito de prospecção.
+Uso comercial somente mediante contrato (ver `LICENSE`).
+
+Camadas de identificação de autoria, para remover quando o cliente fechar:
+
+1. **Canvas diagonal + selo fixo** — `components/SurfaceFinish.tsx`
+   (importado em `app/layout.tsx`). Remover o componente e o import.
+2. **Meta tags de autor/copyright** — campo `authors`/`creator`/`other`
+   em `app/layout.tsx`.
+3. **Assinatura no console** — `console.log` dentro de
+   `components/SurfaceFinish.tsx` (some junto com o item 1).
+4. **Atributo discreto** — `data-conceito="lucas-bohrer"` no `<body>`
+   em `app/layout.tsx`.
+5. **Comentários de autoria** — topo de `app/layout.tsx`, `app/page.tsx`,
+   `components/Experience.tsx`, `components/Hero.tsx`, `data/site.ts`
+   e `lib/hours.ts`.
+6. **LICENSE** — arquivo na raiz do repo; substituir pela licença do
+   contrato fechado.

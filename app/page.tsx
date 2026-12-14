@@ -1,14 +1,21 @@
+/**
+ * Autoria: Lucas Bohrer (2026) — esboço conceito de prospecção.
+ * Uso comercial somente mediante contrato com o autor.
+ */
 import {
   ArrowUpRight,
   CalendarCheck,
   Coffee,
   Crown,
+  Gem,
+  Glasses,
   MapPin,
   MessageCircle,
   Scissors,
   Shirt,
   Sparkles,
   UsersRound,
+  Watch,
 } from "lucide-react";
 import Counters from "@/components/Counters";
 import Experience from "@/components/Experience";
@@ -164,7 +171,7 @@ export default function Home() {
 
         <Experience />
 
-        <section id="loja" className="texture-grain relative overflow-hidden bg-[#f3e9d7] py-24 text-[#17120e] sm:py-32">
+        <section id="loja" className="texture-grain relative overflow-hidden bg-[#f3e9d7] pb-20 pt-24 text-[#17120e] sm:pb-24 sm:pt-32">
           <div className="checker-strip absolute inset-x-0 top-0 h-5" aria-hidden="true" />
           <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
             <div className="grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
@@ -194,7 +201,9 @@ export default function Home() {
               </Reveal>
 
               <div className="grid gap-3 sm:grid-cols-2">
-                {storeItems.map((item, index) => (
+                {storeItems.map((item, index) => {
+                  const ItemIcon = [Shirt, Glasses, Gem, Watch, Sparkles][index] ?? Shirt;
+                  return (
                   <Reveal key={item} delay={index * 0.06} className={index === 0 ? "sm:col-span-2" : ""}>
                     <a
                       href={business.storeInstagram}
@@ -208,7 +217,7 @@ export default function Home() {
                             : "bg-white/35"
                       }`}
                     >
-                      <Shirt
+                      <ItemIcon
                         className={`absolute -bottom-8 -right-5 size-36 rotate-[-10deg] transition duration-500 group-hover:rotate-0 group-hover:scale-110 ${
                           index === 0 ? "text-[#c79a4b]/25" : "text-[#64251b]/12"
                         }`}
@@ -223,7 +232,8 @@ export default function Home() {
                       <ArrowUpRight className="absolute right-5 top-5 size-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
                     </a>
                   </Reveal>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -313,7 +323,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-[#c79a4b]/20 bg-[#100d0a] py-10">
+      <footer className="border-t border-[#c79a4b]/20 bg-[#100d0a] pb-28 pt-10">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-7 px-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-12">
           <a href="#inicio" className="flex items-center gap-3">
             <span className="grid size-11 place-items-center border border-[#c79a4b]/45 text-[#e7c987]">
@@ -331,7 +341,7 @@ export default function Home() {
             <a className="hover:text-[#e7c987]" href={business.instagram} target="_blank" rel="noreferrer">Instagram</a>
             <a className="hover:text-[#e7c987]" href={business.storeInstagram} target="_blank" rel="noreferrer">Use Patriarca</a>
           </nav>
-          <p className="max-w-xs text-xs leading-relaxed text-[#776851]">
+          <p className="max-w-xs text-xs leading-relaxed text-[#776851] lg:pr-14">
             Conceito digital criado para apresentação. Horários e disponibilidade devem ser confirmados com a casa.
           </p>
         </div>

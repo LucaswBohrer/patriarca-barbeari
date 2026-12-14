@@ -128,7 +128,7 @@ export default function Header() {
             transition={{ duration: reduceMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
             className="max-h-[calc(100svh-75px)] overflow-y-auto border-t border-[#c79a4b]/15 bg-[#100d0a] lg:hidden"
           >
-            <div className="min-h-[calc(100svh-75px)] space-y-1 px-5 py-5 sm:px-8">
+            <div className="flex min-h-[calc(100svh-75px)] flex-col space-y-1 px-5 py-5 sm:px-8">
               {links.map((link, index) => (
                 <motion.a
                   key={link.href}
@@ -154,6 +154,14 @@ export default function Header() {
                 <CalendarCheck className="size-5" aria-hidden="true" />
                 Montar meu horário
               </a>
+              <div className="mt-auto flex items-end justify-between gap-4 pb-16 pt-10">
+                <div className="text-xs leading-relaxed text-[#8f806c]">
+                  <p className="font-bold uppercase tracking-[0.24em] text-[#c79a4b]">Estância Velha · RS</p>
+                  <p className="mt-2">@patriarcabarbeariaoficial</p>
+                  <p>@usepatriarca</p>
+                </div>
+                <PawnMark className="h-24 w-20 text-[#c79a4b]/15" />
+              </div>
             </div>
           </motion.nav>
         )}

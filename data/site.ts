@@ -1,3 +1,7 @@
+/**
+ * Autoria: Lucas Bohrer (2026) — esboço conceito de prospecção.
+ * Uso comercial somente mediante contrato com o autor.
+ */
 export const business = {
   name: "Patriarca Barbearia",
   city: "Estância Velha",
@@ -68,8 +72,10 @@ export type HairStyle = {
   family: string;
   description: string;
   signal: string;
-  silhouette: string;
   fade: number;
+  transition: string;
+  maintenance: string;
+  bestFor: string;
 };
 
 export const hairStyles: HairStyle[] = [
@@ -79,8 +85,10 @@ export const hairStyles: HairStyle[] = [
     family: "Degradê baixo",
     description: "A transição começa perto da nuca e das costeletas. Discreto de longe, preciso de perto.",
     signal: "Presença sem exagero",
-    silhouette: "M74 188 C66 112 96 48 166 42 C238 48 270 104 258 188 L232 188 C238 132 224 92 166 88 C110 92 96 132 102 188 Z",
     fade: 24,
+    transition: "Baixa, perto da nuca",
+    maintenance: "A cada 2–3 semanas",
+    bestFor: "Quem quer discrição com acabamento limpo",
   },
   {
     id: "mid-fade",
@@ -88,8 +96,10 @@ export const hairStyles: HairStyle[] = [
     family: "Degradê médio",
     description: "O equilíbrio da casa: contraste visível, topo com liberdade e leitura limpa de qualquer ângulo.",
     signal: "O clássico contemporâneo",
-    silhouette: "M72 190 C62 96 98 38 168 36 C240 40 272 96 260 190 L230 190 C238 116 222 76 166 74 C112 76 96 118 104 190 Z",
     fade: 46,
+    transition: "Média, na altura das têmporas",
+    maintenance: "A cada 2 semanas",
+    bestFor: "Quase todo formato de rosto",
   },
   {
     id: "high-fade",
@@ -97,8 +107,10 @@ export const hairStyles: HairStyle[] = [
     family: "Degradê alto",
     description: "Laterais bem altas e topo em evidência. É o corte que entra na sala antes de você falar.",
     signal: "Contraste máximo",
-    silhouette: "M78 190 C72 82 104 28 168 28 C234 30 264 82 256 190 L226 190 C232 100 218 58 166 58 C116 60 102 104 108 190 Z",
     fade: 70,
+    transition: "Alta, acima das têmporas",
+    maintenance: "A cada 1–2 semanas",
+    bestFor: "Quem quer contraste e topo em evidência",
   },
   {
     id: "taper",
@@ -106,8 +118,10 @@ export const hairStyles: HairStyle[] = [
     family: "Acabamento natural",
     description: "Só as bordas recebem o degradê. O restante mantém volume, textura e movimento natural.",
     signal: "Limpo sem parecer forçado",
-    silhouette: "M70 190 C58 104 92 42 166 40 C242 44 274 104 262 190 L234 190 C240 140 226 102 166 100 C108 102 94 142 100 190 Z",
     fade: 18,
+    transition: "Só nas bordas e costeletas",
+    maintenance: "A cada 3–4 semanas",
+    bestFor: "Quem mantém volume e textura natural",
   },
   {
     id: "flat-top",
@@ -115,8 +129,10 @@ export const hairStyles: HairStyle[] = [
     family: "Geometria",
     description: "Topo reto, laterais firmes e uma silhueta que não aceita meio-termo.",
     signal: "Arquitetura na cabeça",
-    silhouette: "M82 190 L94 62 L238 62 L252 190 L224 190 L218 96 L114 96 L108 190 Z",
     fade: 58,
+    transition: "Laterais firmes, topo reto",
+    maintenance: "A cada 2 semanas",
+    bestFor: "Quem gosta de geometria e presença",
   },
   {
     id: "mullet",
@@ -124,8 +140,10 @@ export const hairStyles: HairStyle[] = [
     family: "Comprimento atrás",
     description: "Frente controlada, nuca com presença. Um clássico que voltou sabendo exatamente o que quer.",
     signal: "Atitude com memória",
-    silhouette: "M72 218 C58 104 94 40 166 38 C240 42 272 102 260 218 L226 218 C236 128 220 82 166 80 C112 82 96 130 106 218 Z",
     fade: 34,
+    transition: "Frente controlada, nuca longa",
+    maintenance: "A cada 3 semanas",
+    bestFor: "Quem quer atitude com referência clássica",
   },
   {
     id: "moicano",
@@ -133,8 +151,10 @@ export const hairStyles: HairStyle[] = [
     family: "Crista central",
     description: "Laterais enxutas e uma linha central que conduz o olhar. Direto, forte, sem ruído.",
     signal: "Uma linha. Nenhuma dúvida.",
-    silhouette: "M104 190 C112 92 132 24 166 18 C202 26 222 94 230 190 L202 190 C198 116 188 72 166 68 C144 72 134 118 132 190 Z",
     fade: 82,
+    transition: "Laterais enxutas, crista central",
+    maintenance: "A cada 1–2 semanas",
+    bestFor: "Quem quer uma linha forte e direta",
   },
 ];
 

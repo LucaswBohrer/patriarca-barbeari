@@ -1,5 +1,10 @@
 "use client";
 
+/**
+ * Autoria: Lucas Bohrer (2026) — esboço conceito de prospecção.
+ * Uso comercial somente mediante contrato com o autor.
+ */
+
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
@@ -103,6 +108,7 @@ export default function Experience() {
   }, [reduceMotion, stylePaused]);
 
   const activeStyle = hairStyles.find((style) => style.id === activeStyleId) ?? hairStyles[0];
+  const activeStyleIndex = Math.max(0, hairStyles.findIndex((style) => style.id === activeStyle.id));
   const firstOpenDay = days.find((day) => day.hours && getTimeSlots(day).length > 0);
   const effectiveSelectedDayKey = selectedDayKey || firstOpenDay?.key || "";
   const selectedDay = days.find((day) => day.key === effectiveSelectedDayKey);
@@ -270,7 +276,7 @@ export default function Experience() {
           <SectionHeading
             move="Segundo movimento"
             title="O tabuleiro dos estilos."
-            copy="Passe pelos cortes da casa. Cada peça muda a silhueta, o contraste e a forma de entrar numa sala."
+            copy="Passe pelos cortes da casa. Cada estilo muda o contraste, a manutenção e a forma de entrar numa sala."
           />
 
           <div className="mt-14 grid min-w-0 overflow-hidden border border-[#c79a4b]/25 bg-[#17120e] lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
@@ -307,9 +313,13 @@ export default function Experience() {
               })}
             </div>
 
-            <div className="relative order-1 min-h-[560px] overflow-hidden bg-[radial-gradient(circle_at_50%_28%,rgba(199,154,75,.22),transparent_24rem),linear-gradient(160deg,#261a12,#100d0a_68%)] p-6 sm:p-10 lg:order-2">
+            <div className="relative order-1 overflow-hidden bg-[radial-gradient(circle_at_82%_12%,rgba(199,154,75,.20),transparent_26rem),linear-gradient(160deg,#261a12,#100d0a_68%)] p-6 sm:p-10 lg:order-2">
+              <div
+                className="pointer-events-none absolute inset-0 opacity-[0.55] [background-image:linear-gradient(rgba(243,233,215,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(243,233,215,.045)_1px,transparent_1px)] [background-size:56px_56px]"
+                aria-hidden="true"
+              />
               <div className="checker-strip absolute inset-x-0 bottom-0 h-8 opacity-70" aria-hidden="true" />
-              <div className="absolute right-6 top-6 text-right text-[10px] font-bold uppercase tracking-[0.3em] text-[#8f806c]">
+              <div className="absolute right-6 top-6 z-10 text-right text-[10px] font-bold uppercase tracking-[0.3em] text-[#8f806c]">
                 Patriarca
                 <span className="mt-1 block text-[#c79a4b]">Estilos da casa</span>
               </div>
@@ -317,54 +327,103 @@ export default function Experience() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeStyle.id}
-                  initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.985 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -18, scale: 0.99 }}
-                  transition={{ duration: reduceMotion ? 0 : 0.48, ease }}
-                  className="relative flex min-h-[500px] flex-col"
+                  initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -18 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.45, ease }}
+                  className="relative flex min-h-[520px] flex-col"
                 >
-                  <div className="relative mx-auto mt-2 w-full max-w-[430px] flex-1">
-                    <svg viewBox="0 0 340 300" className="h-full max-h-[390px] w-full" role="img" aria-label={`Silhueta abstrata do estilo ${activeStyle.name}`}>
-                      <defs>
-                        <linearGradient id="hairFade" x1="0" x2="0" y1="0" y2="1">
-                          <stop offset="0%" stopColor="#e7c987" />
-                          <stop offset={`${activeStyle.fade}%`} stopColor="#8a6425" />
-                          <stop offset="100%" stopColor="#261a12" stopOpacity="0.15" />
-                        </linearGradient>
-                      </defs>
-                      <path
-                        d="M96 282 C92 218 104 176 128 150 C104 126 96 82 116 48 C140 12 202 10 228 46 C250 78 244 126 220 150 C244 178 254 220 250 282"
-                        fill="none"
-                        stroke="rgba(243,233,215,.48)"
-                        strokeWidth="2"
+                  <span
+                    className="font-display pointer-events-none absolute -right-3 -top-10 select-none text-[clamp(9rem,20vw,15rem)] font-bold leading-none text-transparent"
+                    style={{ WebkitTextStroke: "1.5px rgba(199,154,75,0.30)" }}
+                    aria-hidden="true"
+                  >
+                    {String(activeStyleIndex + 1).padStart(2, "0")}
+                  </span>
+
+                  <div className="relative z-10 pt-10 sm:pt-14">
+                    <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-[#c79a4b]">
+                      <span className="h-px w-10 bg-[#c79a4b]" aria-hidden="true" />
+                      {activeStyle.signal}
+                    </p>
+                    <h3 className="font-display mt-4 text-[clamp(3.4rem,8vw,6.8rem)] font-bold uppercase leading-[0.9] tracking-[-0.02em] text-[#f3e9d7]">
+                      {activeStyle.name}
+                    </h3>
+                    <p className="mt-3 text-sm font-bold uppercase tracking-[0.22em] text-[#8f806c]">
+                      {activeStyle.family}
+                    </p>
+                    <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#cfbfa4]">
+                      {activeStyle.description}
+                    </p>
+                  </div>
+
+                  <div className="relative z-10 mt-10">
+                    <div className="flex items-end justify-between gap-4">
+                      <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#b9a98f]">
+                        Contraste do degradê
+                      </p>
+                      <p className="font-display text-4xl font-bold leading-none text-[#e7c987]">
+                        {activeStyle.fade}
+                        <span className="text-xl text-[#c79a4b]">%</span>
+                      </p>
+                    </div>
+                    <div
+                      className="mt-3 h-1.5 w-full overflow-hidden bg-[#f3e9d7]/10"
+                      role="img"
+                      aria-label={`Contraste do degradê: ${activeStyle.fade} por cento`}
+                    >
+                      <motion.div
+                        key={activeStyle.id}
+                        className="h-full bg-gradient-to-r from-[#8a6425] via-[#c79a4b] to-[#e7c987]"
+                        initial={reduceMotion ? false : { width: 0 }}
+                        animate={{ width: `${activeStyle.fade}%` }}
+                        transition={{ duration: reduceMotion ? 0 : 0.85, ease }}
                       />
-                      <path d="M128 150 C150 168 198 168 220 150" fill="none" stroke="rgba(243,233,215,.28)" strokeWidth="2" />
-                      <path d="M112 132 C94 136 94 162 114 166 M228 132 C246 136 246 162 226 166" fill="none" stroke="rgba(243,233,215,.42)" strokeWidth="2" />
-                      <path d="M132 196 C146 220 194 220 208 196 M146 238h48" fill="none" stroke="rgba(243,233,215,.34)" strokeWidth="2" strokeLinecap="round" />
-                      <motion.path
-                        d={activeStyle.silhouette}
-                        fill="url(#hairFade)"
-                        stroke="#e7c987"
-                        strokeWidth="2"
-                        initial={reduceMotion ? false : { pathLength: 0, opacity: 0.35 }}
-                        animate={{ pathLength: 1, opacity: 1 }}
-                        transition={{ duration: reduceMotion ? 0 : 0.75, ease }}
-                      />
-                      <path d="M54 42h42M54 42v42M286 42h-42M286 42v42" stroke="rgba(199,154,75,.65)" strokeWidth="2" />
-                    </svg>
-                    <div className="absolute bottom-8 left-0 border-l border-[#c79a4b] pl-3 text-xs uppercase tracking-[0.22em] text-[#b9a98f]">
-                      Contraste
-                      <span className="font-display mt-1 block text-2xl normal-case tracking-normal text-[#f3e9d7]">
-                        {activeStyle.fade}%
-                      </span>
+                    </div>
+                    <div className="mt-2 flex justify-between text-[10px] font-bold uppercase tracking-[0.22em] text-[#6f604c]">
+                      <span>Discreto</span>
+                      <span>Marcado</span>
                     </div>
                   </div>
 
-                  <div className="relative z-10 mt-4 grid gap-5 border-t border-[#c79a4b]/25 pt-6 sm:grid-cols-[1fr_auto] sm:items-end">
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-[0.26em] text-[#c79a4b]">{activeStyle.signal}</p>
-                      <h3 className="font-display mt-2 text-5xl font-bold leading-none text-[#f3e9d7]">{activeStyle.name}</h3>
-                      <p className="mt-3 max-w-xl leading-relaxed text-[#cfbfa4]">{activeStyle.description}</p>
+                  <dl className="relative z-10 mt-9 grid gap-5 border-t border-[#c79a4b]/25 pt-6 sm:grid-cols-3">
+                    {[
+                      ["Transição", activeStyle.transition],
+                      ["Manutenção", activeStyle.maintenance],
+                      ["Indicado para", activeStyle.bestFor],
+                    ].map(([label, value]) => (
+                      <div key={label}>
+                        <dt className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#8f806c]">
+                          {label}
+                        </dt>
+                        <dd className="mt-1.5 leading-snug text-[#f3e9d7]">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <div className="relative z-10 mt-auto flex flex-wrap items-center justify-between gap-5 pb-6 pt-9">
+                    <div className="flex items-center gap-1.5" role="group" aria-label="Escolher estilo">
+                      {hairStyles.map((style, index) => (
+                        <button
+                          key={style.id}
+                          type="button"
+                          aria-label={`Ver ${style.name}`}
+                          aria-pressed={index === activeStyleIndex}
+                          onClick={() => {
+                            setActiveStyleId(style.id);
+                            setStylePaused(true);
+                          }}
+                          className="group grid min-h-11 place-items-center px-0.5"
+                        >
+                          <span
+                            className={`block h-1 transition-all duration-500 ${
+                              index === activeStyleIndex
+                                ? "w-9 bg-[#c79a4b]"
+                                : "w-4 bg-[#f3e9d7]/20 group-hover:bg-[#f3e9d7]/45"
+                            }`}
+                          />
+                        </button>
+                      ))}
                     </div>
                     <a
                       href="#agendar"

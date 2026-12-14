@@ -34,9 +34,9 @@ function Counter({ value, decimals = 0, suffix = "", label }: CounterProps) {
 
   return (
     <div ref={ref} className="border-l border-[#c79a4b]/35 pl-5">
-      <p className="font-display text-5xl font-bold leading-none text-[#f3e9d7] sm:text-6xl">
+      <p className="font-display whitespace-nowrap text-5xl font-bold leading-none text-[#f3e9d7] sm:text-6xl">
         {formatted}
-        <span className="text-[#c79a4b]">{suffix}</span>
+        <span className="text-[0.52em] uppercase tracking-[0.08em] text-[#c79a4b]">{suffix}</span>
       </p>
       <p className="mt-3 max-w-[13rem] text-sm leading-relaxed text-[#b9a98f]">{label}</p>
     </div>

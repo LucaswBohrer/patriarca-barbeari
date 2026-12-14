@@ -1,5 +1,10 @@
 "use client";
 
+/**
+ * Autoria: Lucas Bohrer (2026) — esboço conceito de prospecção.
+ * Uso comercial somente mediante contrato com o autor.
+ */
+
 import {
   motion,
   useMotionValue,

@@ -1,3 +1,7 @@
+/**
+ * Autoria: Lucas Bohrer (2026) — esboço conceito de prospecção.
+ * Uso comercial somente mediante contrato com o autor.
+ */
 export const TIME_ZONE = "America/Sao_Paulo";
 
 export type DayHours = {
